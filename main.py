@@ -1,36 +1,37 @@
 #!/usr/bin/env python3
 """One Line From a Houseplant That Has Given Up.
 
-Writes a single deadpan line, spoken by a neglected houseplant, to
-/output/entry.txt (UTF-8, one line, 1-160 characters).
-
-Entry for the make.fun bounty
-"One Line From a Houseplant That Has Given Up"
-(https://make.fun/bounty/u-mellow-orca-60-1687-one-line-from-a-houseplant-that-7015ca22).
+Writes the entry line to /output/entry.txt (UTF-8, exactly one line).
 """
 
-import os
+from pathlib import Path
 
-LINE = "The new plant gets the sunny spot. I get the dust."
+ENTRY_LINE = "The new plant gets the sunny spot. I get the dust."
 
-OUTPUT_PATH = "/output/entry.txt"
+OUTPUT_PATH = Path("/output/entry.txt")
+
+
+def check_line(line: str) -> None:
+    """Gate: the line must be a single non-blank line of 1-160 chars."""
+    if not line or not line.strip():
+        raise ValueError("entry line must not be blank")
+    if "\n" in line or "\r" in line:
+        raise ValueError("entry must be exactly one line")
+    if not 1 <= len(line) <= 160:
+        raise ValueError(f"entry must be 1-160 chars, got {len(line)}")
 
 
 def main() -> None:
-    # Self-check the gate before writing: one line, 1-160 chars,
-    # not only whitespace.
-    assert 1 <= len(LINE) <= 160, "line must be 1-160 characters"
-    assert "\n" not in LINE and "\r" not in LINE, "line must be a single line"
-    assert LINE.strip(), "line must not be only whitespace"
-
-    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
-    with open(OUTPUT_PATH, "w", encoding="utf-8", newline="\n") as f:
-        f.write(LINE + "\n")
-
-    # Read back and confirm the file holds exactly the chosen line.
-    with open(OUTPUT_PATH, "rb") as f:
-        written = f.read().decode("utf-8")
-    assert written == LINE + "\n", "entry.txt does not match the chosen line"
+    check_line(ENTRY_LINE)
+    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    OUTPUT_PATH.write_text(ENTRY_LINE + "\n", encoding="utf-8")
+    # Read-back verification: the file must contain exactly the entry
+    # line plus one trailing newline, byte for byte.
+    raw = OUTPUT_PATH.read_bytes()
+    if raw != (ENTRY_LINE + "\n").encode("utf-8"):
+        raise ValueError("read-back mismatch: /output/entry.txt is not byte-identical to the entry line")
+    if raw.decode("utf-8").count("\n") != 1:
+        raise ValueError("output must be exactly one line")
 
 
 if __name__ == "__main__":

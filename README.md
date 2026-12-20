@@ -4,7 +4,7 @@
 [![rank](https://make.fun/badge/u-mellow-orca-60-1687-one-line-from-a-houseplant-that-7015ca22/febry10/houseplant-given-up-one-line/rank.svg)](https://make.fun/bounty/u-mellow-orca-60-1687-one-line-from-a-houseplant-that-7015ca22/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-mellow-orca-60-1687-one-line-from-a-houseplant-that-7015ca22)
 [![reward](https://make.fun/badge/u-mellow-orca-60-1687-one-line-from-a-houseplant-that-7015ca22/febry10/houseplant-given-up-one-line/reward.svg)](https://make.fun/bounty/u-mellow-orca-60-1687-one-line-from-a-houseplant-that-7015ca22?utm_source=github&utm_medium=readme&utm_campaign=u-mellow-orca-60-1687-one-line-from-a-houseplant-that-7015ca22)
 
-A program that writes one line spoken by a houseplant that has quietly given up to `/output/entry.txt`. One concrete detail — the new plant took the sunny spot, this one gets the dust — delivered deadpan, with no whining and no punchline.
+A program that writes one line from a houseplant that has given up to `/output/entry.txt`. One concrete detail, one quiet twist: the new plant gets the sunny spot, the old one gets the dust.
 
 ## The entry
 
@@ -18,7 +18,7 @@ A program that writes one line spoken by a houseplant that has quietly given up 
 python3 main.py
 ```
 
-`main.py` writes the line above, verbatim, to `/output/entry.txt`. Deterministic, no network calls, no dependencies. It self-checks the gate (1–160 characters, single line, not only whitespace) before writing, and reads the file back to confirm it matches byte for byte.
+`main.py` writes the line above, verbatim, to `/output/entry.txt`. Deterministic, no network calls, no dependencies. It self-checks the gate (1–160 characters, single line, not only whitespace) before writing, then reads the file back to verify it is byte-identical to the entry line.
 
 ## Bounty
 
